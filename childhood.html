@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Childhood | My Journey</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Page Specific Overrides */
+        /* Body background removed to use global default */
+
+        .header-content {
+            text-align: center;
+            padding: 8rem 0 4rem;
+        }
+
+        .header-title {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            color: #111827;
+        }
+
+        .header-subtitle {
+            max-width: 800px;
+            margin: 0 auto;
+            color: #4B5563;
+        }
+
+        .hero-image-section {
+            width: 100%;
+            height: 500px;
+            border-radius: 24px;
+            overflow: hidden;
+            margin-bottom: 5rem;
+            position: relative;
+        }
+
+        .hero-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Timeline Cards */
+        .timeline-container {
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .timeline-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2.5rem;
+            display: flex;
+            gap: 2rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            align-items: flex-start;
+        }
+
+        .timeline-icon {
+            flex-shrink: 0;
+            width: 60px;
+            height: 60px;
+            background: var(--accent-gradient);
+            /* Purple gradient */
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .timeline-content {
+            flex: 1;
+        }
+
+        .timeline-date {
+            color: var(--accent-primary);
+            /* Purple text */
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .timeline-title {
+            font-size: 1.75rem;
+            margin-bottom: 1rem;
+            color: #1F2937;
+        }
+
+        /* Family Moments */
+        .family-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .family-card {
+            background: white;
+            border: 1px solid var(--accent-secondary);
+            /* Purple border */
+            border-radius: 16px;
+            padding: 2rem;
+            /* box-shadow: 0 2px 4px rgba(0,0,0,0.02); */
+        }
+
+        .check-icon {
+            width: 32px;
+            height: 32px;
+            background: var(--accent-primary);
+            /* Purple circle */
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .timeline-card {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+
+            .header-title {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">My Journey</a>
+            <div class="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html" class="nav-link"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="childhood.html" class="nav-link active"><i class="fas fa-history"></i> Childhood</a></li>
+                <li><a href="education.html" class="nav-link"><i class="fas fa-graduation-cap"></i> Education</a></li>
+                <li><a href="skills.html" class="nav-link"><i class="fas fa-magic"></i> Skills</a></li>
+                <li><a href="aspirations.html" class="nav-link"><i class="fas fa-rocket"></i> Future</a></li>
+                <li><a href="contact.html" class="nav-link"><i class="far fa-envelope"></i> Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container fade-in">
+        <header class="header-content">
+            <h1 class="header-title">Childhood Memories</h1>
+            <p class="header-subtitle">The foundation of who I am today was built through countless adventures, lessons
+                learned, and moments that shaped my character and values.</p>
+        </header>
+
+        <div class="hero-image-section fade-in">
+            <img src="childhood-hero.jpg" alt="Childhood Memory" class="hero-img">
+        </div>
+
+        <div class="timeline-container">
+
+            <!-- Card 1 -->
+            <div class="timeline-card fade-in">
+                <div class="timeline-icon">
+                    <i class="fas fa-star"></i>
+                </div>
+                <div class="timeline-content">
+                    <span class="timeline-date">Early Years (2005-2010)</span>
+                    <h2 class="timeline-title">The Beginning</h2>
+                    <p>Growing up in Kenya surrounded by nature, I spent countless hours exploring the outdoors,
+                        building forts, and letting my imagination run wild. These early years in my hometown taught me
+                        creativity and curiosity.</p>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="timeline-card fade-in">
+                <div class="timeline-icon">
+                    <i class="fas fa-user-friends"></i>
+                </div>
+                <div class="timeline-content">
+                    <span class="timeline-date">Primary School Years (2010-2018)</span>
+                    <h2 class="timeline-title">First Friendships</h2>
+                    <p>Made lifelong friends at Bishop Muge Memorial School during recess adventures and after-school
+                        activities. Discovered my love for reading and learning, where I'd immerse myself in books and
+                        new knowledge.</p>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="timeline-card fade-in">
+                <div class="timeline-icon">
+                    <i class="fas fa-smile"></i>
+                </div>
+                <div class="timeline-content">
+                    <span class="timeline-date">Transition to High School (2018-2019)</span>
+                    <h2 class="timeline-title">Finding My Voice</h2>
+                    <p>Completed primary education and prepared for the next chapter at Chavakali High School. These
+                        formative years helped me build confidence and develop a strong academic foundation.</p>
+                </div>
+            </div>
+
+        </div>
+
+        <div style="padding: 6rem 0; text-align: center;">
+            <h2 style="font-size: 2.5rem; margin-bottom: 1rem;">Family Moments</h2>
+            <p style="color: #4B5563; margin-bottom: 3rem;">My family played an instrumental role in shaping my values
+                and character through love, support, and countless shared experiences.</p>
+
+            <div class="family-grid">
+                <div class="family-card fade-in">
+                    <div class="check-icon"><i class="fas fa-check"></i></div>
+                    <p style="text-align: left; margin: 0; color: #374151;">Summer road trips exploring national parks
+                    </p>
+                </div>
+                <div class="family-card fade-in">
+                    <div class="check-icon"><i class="fas fa-check"></i></div>
+                    <p style="text-align: left; margin: 0; color: #374151;">Sunday family dinners with homemade recipes
+                    </p>
+                </div>
+                <div class="family-card fade-in">
+                    <div class="check-icon"><i class="fas fa-check"></i></div>
+                    <p style="text-align: left; margin: 0; color: #374151;">Learning to ride a bike with my parents
+                        cheering</p>
+                </div>
+                <div class="family-card fade-in">
+                    <div class="check-icon"><i class="fas fa-check"></i></div>
+                    <p style="text-align: left; margin: 0; color: #374151;">Holiday traditions that shaped my values</p>
+                </div>
+                <div class="family-card fade-in">
+                    <div class="check-icon"><i class="fas fa-check"></i></div>
+                    <p style="text-align: left; margin: 0; color: #374151;">Building a treehouse with my siblings</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-links">
+                <a href="https://www.linkedin.com/in/austin-nyagaka-43545a388" target="_blank" class="social-icon"><i
+                        class="fab fa-linkedin"></i></a>
+                <a href="https://github.com/au-stine" target="_blank" class="social-icon"><i
+                        class="fab fa-github"></i></a>
+                <a href="https://wa.me/254727600601" target="_blank" class="social-icon"><i
+                        class="fab fa-whatsapp"></i></a>
+            </div>
+            <p>&copy; 2026 Austine Nyagaka. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

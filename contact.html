@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact | My Journey</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Page Specific Overrides */
+        /* Body background removed to use global default */
+
+        .navbar {
+            background: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+        }
+
+        .nav-link {
+            color: #475569;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--accent-primary);
+            /* Purple */
+        }
+
+        .contact-header {
+            text-align: center;
+            padding: 8rem 0 4rem;
+        }
+
+        .header-icon {
+            font-size: 3.5rem;
+            color: var(--accent-primary);
+            margin-bottom: 1rem;
+        }
+
+        .header-title {
+            font-size: 2.5rem;
+            color: #0F172A;
+            margin-bottom: 1rem;
+        }
+
+        .header-subtitle {
+            color: #64748B;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* Layout Grid */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto 6rem;
+        }
+
+        /* Cards */
+        .contact-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            color: #1E293B;
+            margin-bottom: 2rem;
+            font-weight: 600;
+        }
+
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #64748B;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .form-input,
+        .form-textarea {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            border: 1px solid #E2E8F0;
+            border-radius: 10px;
+            font-size: 1rem;
+            color: #334155;
+            transition: border-color 0.2s;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .form-input:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: var(--accent-secondary);
+            box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.1);
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: var(--button-gradient);
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            transition: background 0.2s;
+        }
+
+        .submit-btn:hover {
+            box-shadow: 0 8px 25px rgba(124, 58, 237, 0.4);
+            transform: translateY(-2px);
+        }
+
+        /* Right Column items */
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .info-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .info-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--accent-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.25rem;
+            flex-shrink: 0;
+        }
+
+        .info-content h4 {
+            font-size: 0.9rem;
+            color: #64748B;
+            margin-bottom: 0.25rem;
+        }
+
+        .info-content p {
+            color: #334155;
+            font-weight: 500;
+            margin: 0;
+        }
+
+        /* Social Buttons */
+        .social-btn {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            color: white;
+            text-decoration: none;
+            margin-bottom: 1rem;
+            font-weight: 500;
+            transition: transform 0.2s;
+        }
+
+        .social-btn:last-child {
+            margin-bottom: 0;
+        }
+
+        .social-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-linkedin {
+            background: #2563EB;
+        }
+
+        .btn-github {
+            background: #1E293B;
+        }
+
+        .btn-whatsapp {
+            background: #10B981;
+        }
+
+        /* Availability Card */
+        .availability-card {
+            background: #F0F9FF;
+            border: 1px solid #BAE6FD;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+
+        .availability-title {
+            color: #0F172A;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .availability-text {
+            color: #64748B;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        footer {
+            color: #64748B;
+        }
+
+        .social-icon {
+            background: white;
+            color: #64748B;
+        }
+
+        @media (max-width: 900px) {
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">My Journey</a>
+            <div class="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html" class="nav-link"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="childhood.html" class="nav-link"><i class="fas fa-history"></i> Childhood</a></li>
+                <li><a href="education.html" class="nav-link"><i class="fas fa-graduation-cap"></i> Education</a></li>
+                <li><a href="skills.html" class="nav-link"><i class="fas fa-magic"></i> Skills</a></li>
+                <li><a href="aspirations.html" class="nav-link"><i class="fas fa-rocket"></i> Future</a></li>
+                <li><a href="contact.html" class="nav-link active"><i class="far fa-envelope"></i> Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container fade-in">
+
+        <header class="contact-header">
+            <i class="far fa-envelope header-icon"></i>
+            <h1 class="header-title">Get In Touch</h1>
+            <p class="header-subtitle">I'd love to hear from you! Whether you have a question, opportunity, or just want
+                to connect, feel free to reach out.</p>
+        </header>
+
+        <div class="contact-grid">
+
+            <!-- Left Column: Form -->
+            <div class="contact-card fade-in">
+                <h2 class="card-title">Send a Message</h2>
+                <form id="contact-form">
+                    <div class="form-group">
+                        <label class="form-label">Name *</label>
+                        <input type="text" name="name" class="form-input" placeholder="Your name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Email *</label>
+                        <input type="email" name="email" class="form-input" placeholder="your.email@example.com"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Subject *</label>
+                        <input type="text" name="subject" class="form-input" placeholder="What's this about?" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Message *</label>
+                        <textarea name="message" class="form-textarea" placeholder="Your message..."
+                            required></textarea>
+                    </div>
+
+                    <button type="submit" class="submit-btn">
+                        <i class="fas fa-paper-plane"></i> Send Message
+                    </button>
+                </form>
+            </div>
+
+            <!-- Right Column: Info & Socials -->
+            <div class="right-column-wrapper">
+
+                <div class="contact-card fade-in" style="margin-bottom: 2rem;">
+                    <h2 class="card-title">Contact Information</h2>
+
+                    <div class="info-item">
+                        <div class="info-icon"><i class="far fa-envelope"></i></div>
+                        <div class="info-content">
+                            <h4>Email</h4>
+                            <p>austinenyagaka@gmail.com</p>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-icon"><i class="fas fa-phone-alt"></i></div>
+                        <div class="info-content">
+                            <h4>Phone</h4>
+                            <p><a href="https://wa.me/254727600601" target="_blank"
+                                    style="color: #334155; text-decoration: none;">0727600601</a></p>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-icon"><i class="fas fa-map-marker-alt"></i></div>
+                        <div class="info-content">
+                            <h4>Location</h4>
+                            <p>Nairobi, Kenya</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-card fade-in" style="margin-bottom: 2rem;">
+                    <h2 class="card-title">Connect on Social Media</h2>
+                    <a href="https://www.linkedin.com/in/austin-nyagaka-43545a388" target="_blank"
+                        class="social-btn btn-linkedin">
+                        <i class="fab fa-linkedin"></i> LinkedIn
+                    </a>
+                    <a href="https://github.com/au-stine" target="_blank" class="social-btn btn-github">
+                        <i class="fab fa-github"></i> GitHub
+                    </a>
+                    <a href="https://wa.me/254727600601" target="_blank" class="social-btn btn-whatsapp">
+                        <i class="fab fa-whatsapp"></i> WhatsApp
+                    </a>
+                </div>
+
+                <div class="availability-card fade-in">
+                    <h3 class="availability-title">Availability</h3>
+                    <p class="availability-text">I typically respond to messages within 24-48 hours. For urgent matters,
+                        feel free to reach out via phone or LinkedIn.</p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-links">
+                <a href="https://www.linkedin.com/in/austin-nyagaka-43545a388" target="_blank" class="social-icon"><i
+                        class="fab fa-linkedin"></i></a>
+                <a href="https://github.com/au-stine" target="_blank" class="social-icon"><i
+                        class="fab fa-github"></i></a>
+                <a href="https://wa.me/254727600601" target="_blank" class="social-icon"><i
+                        class="fab fa-whatsapp"></i></a>
+            </div>
+            <p>&copy; 2026 Austine Nyagaka. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

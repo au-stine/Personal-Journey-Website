@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Journey</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Homepage specific styles */
+        .hero-section {
+            min-height: 100vh;
+            padding-top: var(--header-height);
+            display: flex;
+            align-items: center;
+            background: radial-gradient(circle at 100% 0%, var(--bg-secondary) 0%, transparent 40%), radial-gradient(circle at 0% 100%, var(--bg-secondary) 0%, transparent 40%);
+        }
+
+        .hero-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 4rem;
+        }
+
+        .hero-image {
+            width: 100%;
+            aspect-ratio: 1;
+            border-radius: 50%;
+            background: url('profile.jpg') center/cover;
+            /* Placeholder image resembling a young professional */
+            box-shadow: 20px 20px 60px rgba(124, 58, 237, 0.15);
+            position: relative;
+        }
+
+        .hero-image::after {
+            content: '';
+            position: absolute;
+            inset: -20px;
+            border-radius: 50%;
+            border: 2px dashed rgba(124, 58, 237, 0.1);
+            z-index: -1;
+            animation: spin 30s linear infinite;
+        }
+
+        @keyframes spin {
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .interest-card {
+            background: #FAFAFA;
+            /* Very light grey for card bg to pop on white */
+            padding: 2.5rem;
+            border-radius: 16px;
+            transition: all 0.3s;
+        }
+
+        .interest-card:hover {
+            background: white;
+            box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.08);
+            transform: translateY(-5px);
+        }
+
+        .interest-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: var(--accent-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        @media (max-width: 968px) {
+            .hero-layout {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-content {
+                order: 2;
+            }
+
+            .hero-image-container {
+                order: 1;
+                max-width: 400px;
+                margin: 0 auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">My Journey</a>
+            <div class="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html" class="nav-link active"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="childhood.html" class="nav-link"><i class="fas fa-history"></i> Childhood</a></li>
+                <li><a href="education.html" class="nav-link"><i class="fas fa-graduation-cap"></i> Education</a></li>
+                <li><a href="skills.html" class="nav-link"><i class="fas fa-magic"></i> Skills</a></li>
+                <li><a href="aspirations.html" class="nav-link"><i class="fas fa-rocket"></i> Future</a></li>
+                <li><a href="contact.html" class="nav-link"><i class="far fa-envelope"></i> Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="hero-section">
+        <div class="container fade-in">
+            <div class="hero-layout">
+                <div class="hero-content">
+                    <h1>Hello, I'm <br><span style="color: var(--accent-secondary);">Austine Nyagaka</span></h1>
+                    <p style="font-size: 1.25rem; color: #4B5563; max-width: 600px; margin-bottom: 2.5rem;">
+                        A passionate creator, lifelong learner, and aspiring innovator dedicated to making a difference
+                        through technology and design.
+                    </p>
+                    <a href="childhood.html" class="btn">
+                        Explore My Journey <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+                <div class="hero-image-container">
+                    <div class="hero-image"></div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section id="interests" style="background: white;">
+        <div class="container">
+            <h2 class="fade-in">My Interests & Passions</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+
+                <!-- Technology Card -->
+                <div class="interest-card fade-in">
+                    <div class="interest-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h3 style="margin-bottom: 0.5rem; font-size: 1.5rem;">Technology</h3>
+                    <p style="margin-bottom: 0;">Building innovative solutions requiring logic and code.</p>
+                </div>
+
+                <!-- Design Card -->
+                <div class="interest-card fade-in" style="transition-delay: 0.1s;">
+                    <div class="interest-icon">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <h3 style="margin-bottom: 0.5rem; font-size: 1.5rem;">Design</h3>
+                    <p style="margin-bottom: 0;">Creating beautiful experiences that delight users.</p>
+                </div>
+
+                <!-- Community Card -->
+                <div class="interest-card fade-in" style="transition-delay: 0.2s;">
+                    <div class="interest-icon">
+                        <i class="far fa-heart"></i>
+                    </div>
+                    <h3 style="margin-bottom: 0.5rem; font-size: 1.5rem;">Community</h3>
+                    <p style="margin-bottom: 0;">Making a positive impact on the people around me.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="goals" style="background: var(--bg-secondary); text-align: center;">
+        <div class="container fade-in">
+            <h2>My Goals</h2>
+            <p style="max-width: 800px; margin: 0 auto 3rem auto; font-size: 1.25rem;">
+                To leverage technology and creativity to solve real-world problems, inspire others, and create
+                meaningful experiences that make a lasting positive impact on society.
+            </p>
+            <a href="aspirations.html" class="btn btn-secondary"
+                style="padding: 1rem 2.5rem; font-size: 1.1rem; border-radius: 50px;">
+                Learn More About My Future <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-links">
+                <a href="https://www.linkedin.com/in/austin-nyagaka-43545a388" target="_blank" class="social-icon"><i
+                        class="fab fa-linkedin"></i></a>
+                <a href="https://github.com/au-stine" target="_blank" class="social-icon"><i
+                        class="fab fa-github"></i></a>
+                <a href="https://wa.me/254727600601" target="_blank" class="social-icon"><i
+                        class="fab fa-whatsapp"></i></a>
+            </div>
+            <p style="font-size: 0.9rem;">&copy; 2026 Austine Nyagaka. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

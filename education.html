@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Education | My Journey</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Page Specific Overrides */
+        /* Body background removed to use global default */
+
+        .header-icon {
+            font-size: 3rem;
+            color: var(--accent-primary);
+            /* Purple icon */
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-banner {
+            width: 100%;
+            height: 350px;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .hero-banner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Tabs */
+        .tabs-container {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 3rem;
+            background: white;
+            padding: 0.5rem;
+            border-radius: 50px;
+            width: fit-content;
+            margin-left: auto;
+            margin-right: auto;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        .tab {
+            padding: 0.8rem 2rem;
+            border-radius: 40px;
+            cursor: pointer;
+            font-weight: 500;
+            color: #4B5563;
+            transition: all 0.3s;
+        }
+
+        .tab.active {
+            background: var(--accent-primary);
+            /* Purple active tab */
+            color: white;
+            box-shadow: 0 4px 12px rgba(109, 40, 217, 0.3);
+        }
+
+        /* Education Cards */
+        .edu-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .edu-card {
+            background: white;
+            border-radius: 24px;
+            padding: 3rem;
+            display: flex;
+            gap: 2rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.03);
+            align-items: flex-start;
+        }
+
+        .edu-icon-circle {
+            flex-shrink: 0;
+            width: 64px;
+            height: 64px;
+            background: var(--accent-primary);
+            /* Purple circle */
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.75rem;
+            box-shadow: 0 4px 10px rgba(109, 40, 217, 0.3);
+        }
+
+        .edu-content {
+            flex: 1;
+        }
+
+        .edu-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #111827;
+            margin-bottom: 0.25rem;
+        }
+
+        .edu-institution {
+            color: var(--accent-primary);
+            /* Purple text */
+            font-weight: 500;
+            margin-bottom: 0.25rem;
+            display: block;
+        }
+
+        .edu-date {
+            color: #6B7280;
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        .edu-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .edu-list li {
+            position: relative;
+            padding-left: 2rem;
+            margin-bottom: 0.75rem;
+            color: #374151;
+            line-height: 1.5;
+        }
+
+        .edu-list li::before {
+            content: '\f02e';
+            /* FontAwesome bookmark outline */
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 400;
+            /* Regular style */
+            position: absolute;
+            left: 0;
+            color: var(--accent-secondary);
+            /* Purple/Gold icon replacement */
+            font-size: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .edu-card {
+                flex-direction: column;
+                padding: 2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">My Journey</a>
+            <div class="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html" class="nav-link"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="childhood.html" class="nav-link"><i class="fas fa-history"></i> Childhood</a></li>
+                <li><a href="education.html" class="nav-link active"><i class="fas fa-graduation-cap"></i> Education</a>
+                </li>
+                <li><a href="skills.html" class="nav-link"><i class="fas fa-magic"></i> Skills</a></li>
+                <li><a href="aspirations.html" class="nav-link"><i class="fas fa-rocket"></i> Future</a></li>
+                <li><a href="contact.html" class="nav-link"><i class="far fa-envelope"></i> Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container fade-in" style="padding-top: calc(var(--header-height) + 4rem); padding-bottom: 4rem;">
+
+        <header style="text-align: center; margin-bottom: 4rem;">
+            <i class="fas fa-graduation-cap header-icon"></i>
+            <h1 style="font-size: 3rem; margin-bottom: 1rem;">Educational Journey</h1>
+            <p style="color: #4B5563; max-width: 600px; margin: 0 auto;">A commitment to lifelong learning through
+                academic excellence, hands-on experiences, and continuous growth.</p>
+        </header>
+
+        <div class="hero-banner fade-in">
+            <img src="education-hero.jpg" alt="Education Banner">
+        </div>
+
+        <div class="tabs-container fade-in">
+            <div class="tab active" onclick="switchTab('academic')">Academic Achievements</div>
+            <div class="tab" onclick="switchTab('extra')">Extracurricular Activities</div>
+        </div>
+
+        <!-- Academic Content -->
+        <div id="academic-content" class="edu-container">
+
+            <!-- Card 1 -->
+            <div class="edu-card fade-in">
+                <div class="edu-icon-circle">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <div class="edu-content">
+                    <h2 class="edu-title">Bachelor of Science in Software Engineering</h2>
+                    <span class="edu-institution">Kirinyaga University</span>
+                    <span class="edu-date">2024-Present</span>
+
+                    <ul class="edu-list">
+                        <li>Currently pursuing undergraduate degree</li>
+                        <li>Specializing in Software Engineering</li>
+                        <li>Building strong foundation in programming and software development</li>
+                        <li>Engaged in practical projects and assignments</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="edu-card fade-in">
+                <div class="edu-icon-circle">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <div class="edu-content">
+                    <h2 class="edu-title">High School Education</h2>
+                    <span class="edu-institution">Chavakali High School</span>
+                    <span class="edu-date">2019-2023</span>
+
+                    <ul class="edu-list">
+                        <li>Successfully completed secondary education</li>
+                        <li>Qualified for university admission</li>
+                        <li>Developed interest in technology and computers</li>
+                        <li>Active participant in science and technology clubs</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="edu-card fade-in">
+                <div class="edu-icon-circle">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <div class="edu-content">
+                    <h2 class="edu-title">Primary Education</h2>
+                    <span class="edu-institution">Bishop Muge Memorial School</span>
+                    <span class="edu-date">2018</span>
+
+                    <ul class="edu-list">
+                        <li>Completed primary education with good performance</li>
+                        <li>Passed KCPE and joined Chavakali High School</li>
+                        <li>Developed foundation in core subjects</li>
+                        <li>Active participant in school activities</li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Extracurricular Content -->
+        <div id="extra-content" class="edu-container" style="display: none;">
+            <!-- Extra Card 1 -->
+            <div class="edu-card fade-in">
+                <div class="edu-icon-circle"
+                    style="background: var(--accent-primary); box-shadow: 0 4px 10px rgba(109, 40, 217, 0.3);">
+                    <i class="fas fa-laptop-code"></i>
+                </div>
+                <div class="edu-content">
+                    <h2 class="edu-title">Tech Club Leader</h2>
+                    <span class="edu-institution">Kirinyaga University</span>
+                    <span class="edu-date">2021-Present</span>
+                    <ul class="edu-list">
+                        <li>Organize weekly coding workshops and hackathons.</li>
+                        <li>Mentor junior students in web development fundamentals.</li>
+                        <li>Collaborate with industry experts for guest lectures.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Extra Card 2 -->
+            <div class="edu-card fade-in">
+                <div class="edu-icon-circle"
+                    style="background: var(--accent-secondary); box-shadow: 0 4px 10px rgba(139, 92, 246, 0.3);">
+                    <i class="fas fa-flask"></i>
+                </div>
+                <div class="edu-content">
+                    <h2 class="edu-title">Science Congress Participant</h2>
+                    <span class="edu-institution">Chavakali High School</span>
+                    <span class="edu-date">2019-2020</span>
+                    <ul class="edu-list">
+                        <li>Presented a project on renewable energy solutions.</li>
+                        <li>Reached the regional finals with a team of three.</li>
+                        <li>Developed public speaking and presentation skills.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Extra Card 3 -->
+            <div class="edu-card fade-in">
+                <div class="edu-icon-circle"
+                    style="background: var(--accent-primary); box-shadow: 0 4px 10px rgba(109, 40, 217, 0.3);">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="edu-content">
+                    <h2 class="edu-title">Peer Mentorship Program</h2>
+                    <span class="edu-institution">Community Outreach</span>
+                    <span class="edu-date">2022</span>
+                    <ul class="edu-list">
+                        <li>Volunteered to teach digital literacy to local youth.</li>
+                        <li>Assisted in organizing community clean-up events.</li>
+                        <li>Fostered a spirit of teamwork and civic responsibility.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-links">
+                <a href="https://www.linkedin.com/in/austin-nyagaka-43545a388" target="_blank" class="social-icon"><i
+                        class="fab fa-linkedin"></i></a>
+                <a href="https://github.com/au-stine" target="_blank" class="social-icon"><i
+                        class="fab fa-github"></i></a>
+                <a href="https://wa.me/254727600601" target="_blank" class="social-icon"><i
+                        class="fab fa-whatsapp"></i></a>
+            </div>
+            <p>&copy; 2026 Austine Nyagaka. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        function switchTab(tabName) {
+            // Get all tabs and content
+            const tabs = document.querySelectorAll('.tab');
+            const academicContent = document.getElementById('academic-content');
+            const extraContent = document.getElementById('extra-content');
+
+            // Toggle active class on tabs
+            tabs.forEach(tab => tab.classList.remove('active'));
+
+            // Toggle visibility
+            if (tabName === 'academic') {
+                tabs[0].classList.add('active');
+                // boarderAnimation(tabs[0]); // Optional visually - commented out as boarderAnimation is not defined
+                academicContent.style.display = 'flex';
+                extraContent.style.display = 'none';
+            } else {
+                tabs[1].classList.add('active');
+                academicContent.style.display = 'none';
+                extraContent.style.display = 'flex';
+            }
+
+            // Trigger fade in animation for new content
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            });
+            document.querySelectorAll('#' + tabName + '-content .fade-in').forEach(el => {
+                el.classList.remove('visible'); // Reset
+                setTimeout(() => el.classList.add('visible'), 50); // Re-trigger
+            });
+        }
+    </script>
+</body>
+
+</html>

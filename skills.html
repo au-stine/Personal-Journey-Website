@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skills | My Journey</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Page Specific Overrides */
+        /* Page Specific Overrides */
+        /* Body background removed to use global default */
+
+        .header-content {
+            text-align: center;
+            padding: 8rem 0 3rem;
+        }
+
+        .hero-banner {
+            width: 100%;
+            height: 400px;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 5rem;
+            position: relative;
+        }
+
+        .hero-banner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Technical Proficiency */
+        .tech-section {
+            max-width: 800px;
+            margin: 0 auto 6rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #1F2937;
+        }
+
+        .skill-bar-container {
+            background: white;
+            border-radius: 16px;
+            padding: 1.5rem 2rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        .skill-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.75rem;
+            font-weight: 500;
+            color: #374151;
+        }
+
+        .skill-percentage {
+            color: var(--accent-primary);
+            /* Purple text */
+            font-weight: 600;
+        }
+
+        .progress-bar-bg {
+            width: 100%;
+            height: 12px;
+            background: #E5E7EB;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background: var(--accent-gradient);
+            /* Purple gradient */
+            border-radius: 6px;
+            width: 0;
+            /* Animated later */
+            transition: width 1.5s ease-out;
+        }
+
+        /* Talents Grid */
+        .talents-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .talent-card {
+            background: white;
+            border-radius: 24px;
+            padding: 2.5rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.03);
+            transition: transform 0.3s ease;
+        }
+
+        .talent-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .talent-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+            margin-bottom: 1.5rem;
+        }
+
+        .talent-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            color: #111827;
+        }
+
+        .talent-desc {
+            color: #6B7280;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Hobbies Section */
+        .hobbies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 4rem;
+        }
+
+        .hobby-card {
+            background: #FAF5FF;
+            /* Very light purple */
+            border: 1px solid #E9D5FF;
+            border-radius: 16px;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            transition: transform 0.3s ease;
+        }
+
+        .hobby-card:hover {
+            transform: translateY(-5px);
+            border-color: #C084FC;
+        }
+
+        /* Specific tilt for the second card to match screenshot if desired, 
+           or just keep uniform. Screenshot had one tilted. 
+           Let's add a class for it if we want, but standard grid is safer. */
+
+        .hobby-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--accent-gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.8rem;
+        }
+
+        .hobby-text {
+            color: #4B5563;
+            font-size: 1rem;
+            font-weight: 500;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">My Journey</a>
+            <div class="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html" class="nav-link"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="childhood.html" class="nav-link"><i class="fas fa-history"></i> Childhood</a></li>
+                <li><a href="education.html" class="nav-link"><i class="fas fa-graduation-cap"></i> Education</a></li>
+                <li><a href="skills.html" class="nav-link active"><i class="fas fa-magic"></i> Skills</a></li>
+                <li><a href="aspirations.html" class="nav-link"><i class="fas fa-rocket"></i> Future</a></li>
+                <li><a href="contact.html" class="nav-link"><i class="far fa-envelope"></i> Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container fade-in">
+
+        <header class="header-content">
+            <h1 style="font-size: 3.5rem; margin-bottom: 1rem;">Skills & Talents</h1>
+            <p style="color: #4B5563; max-width: 700px; margin: 0 auto;">A diverse blend of technical expertise,
+                creative abilities, and personal interests that make me a well-rounded individual.</p>
+        </header>
+
+        <div class="hero-banner fade-in">
+            <img src="skills-hero.jpg" alt="Skills Banner">
+        </div>
+
+        <h2 class="section-title fade-in">Technical Proficiency</h2>
+
+        <div class="tech-section">
+            <!-- Skill 1 -->
+            <div class="skill-bar-container fade-in">
+                <div class="skill-info">
+                    <span>JavaScript/TypeScript</span>
+                    <span class="skill-percentage">90%</span>
+                </div>
+                <div class="progress-bar-bg">
+                    <div class="progress-bar-fill" style="width: 90%;"></div>
+                </div>
+            </div>
+
+            <!-- Skill 2 -->
+            <div class="skill-bar-container fade-in">
+                <div class="skill-info">
+                    <span>React & Next.js</span>
+                    <span class="skill-percentage">85%</span>
+                </div>
+                <div class="progress-bar-bg">
+                    <div class="progress-bar-fill" style="width: 85%;"></div>
+                </div>
+            </div>
+
+            <!-- Skill 3 -->
+            <div class="skill-bar-container fade-in">
+                <div class="skill-info">
+                    <span>Python</span>
+                    <span class="skill-percentage">80%</span>
+                </div>
+                <div class="progress-bar-bg">
+                    <div class="progress-bar-fill" style="width: 80%;"></div>
+                </div>
+            </div>
+
+            <!-- Skill 4 -->
+            <div class="skill-bar-container fade-in">
+                <div class="skill-info">
+                    <span>Supabase</span>
+                    <span class="skill-percentage">75%</span>
+                </div>
+                <div class="progress-bar-bg">
+                    <div class="progress-bar-fill" style="width: 75%;"></div>
+                </div>
+            </div>
+
+            <!-- Skill 5 -->
+            <div class="skill-bar-container fade-in">
+                <div class="skill-info">
+                    <span>Artificial Intelligence</span>
+                    <span class="skill-percentage">70%</span>
+                </div>
+                <div class="progress-bar-bg">
+                    <div class="progress-bar-fill" style="width: 70%;"></div>
+                </div>
+            </div>
+
+            <!-- Skill 6 -->
+            <div class="skill-bar-container fade-in">
+                <div class="skill-info">
+                    <span>UI/UX Design</span>
+                    <span class="skill-percentage">75%</span>
+                </div>
+                <div class="progress-bar-bg">
+                    <div class="progress-bar-fill" style="width: 75%;"></div>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="section-title fade-in">Talents & Abilities</h2>
+
+        <div class="talents-grid">
+
+            <!-- Card 1 -->
+            <div class="talent-card fade-in">
+                <div class="talent-icon" style="background: var(--accent-primary);">
+                    <i class="fas fa-code"></i>
+                </div>
+                <h3 class="talent-title">Software Development</h3>
+                <p class="talent-desc">Full-stack development with modern frameworks and best practices.</p>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="talent-card fade-in">
+                <div class="talent-icon" style="background: var(--accent-secondary);">
+                    <i class="fas fa-palette"></i>
+                </div>
+                <h3 class="talent-title">Creative Design</h3>
+                <p class="talent-desc">Creating visually appealing interfaces and user experiences.</p>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="talent-card fade-in">
+                <div class="talent-icon" style="background: var(--accent-primary);">
+                    <i class="fas fa-camera"></i>
+                </div>
+                <h3 class="talent-title">Photography</h3>
+                <p class="talent-desc">Capturing moments and telling stories through visual media.</p>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="talent-card fade-in">
+                <div class="talent-icon" style="background: var(--accent-secondary);">
+                    <i class="fas fa-music"></i>
+                </div>
+                <h3 class="talent-title">Music Production</h3>
+                <p class="talent-desc">Composing and producing electronic music in spare time.</p>
+            </div>
+
+            <!-- Card 5 -->
+            <div class="talent-card fade-in">
+                <div class="talent-icon" style="background: var(--accent-primary);">
+                    <i class="fas fa-language"></i>
+                </div>
+                <h3 class="talent-title">Languages</h3>
+                <p class="talent-desc">Fluent in English and Spanish, conversational Japanese.</p>
+            </div>
+
+            <!-- Card 6 -->
+            <div class="talent-card fade-in">
+                <div class="talent-icon" style="background: var(--accent-secondary);">
+                    <i class="fas fa-dumbbell"></i>
+                </div>
+                <h3 class="talent-title">Fitness & Wellness</h3>
+                <p class="talent-desc">Maintaining physical and mental health through regular exercise.</p>
+            </div>
+
+        </div>
+
+        <h2 class="section-title fade-in" style="margin-top: 6rem;">Personal Hobbies & Interests</h2>
+
+        <div class="hobbies-grid">
+
+            <div class="hobby-card fade-in">
+                <div class="hobby-icon"><i class="fas fa-star"></i></div>
+                <p class="hobby-text">Building side projects and open-source contributions</p>
+            </div>
+
+            <div class="hobby-card fade-in" style="transform: rotate(2deg);">
+                <div class="hobby-icon"><i class="fas fa-star"></i></div>
+                <p class="hobby-text">Landscape and portrait photography</p>
+            </div>
+
+            <div class="hobby-card fade-in">
+                <div class="hobby-icon"><i class="fas fa-star"></i></div>
+                <p class="hobby-text">Playing guitar and producing electronic music</p>
+            </div>
+
+            <div class="hobby-card fade-in">
+                <div class="hobby-icon"><i class="fas fa-star"></i></div>
+                <p class="hobby-text">Rock climbing and hiking</p>
+            </div>
+
+            <div class="hobby-card fade-in">
+                <div class="hobby-icon"><i class="fas fa-star"></i></div>
+                <p class="hobby-text">Reading sci-fi novels and tech blogs</p>
+            </div>
+
+            <div class="hobby-card fade-in">
+                <div class="hobby-icon"><i class="fas fa-star"></i></div>
+                <p class="hobby-text">Cooking international cuisines</p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-links">
+                <a href="https://www.linkedin.com/in/austin-nyagaka-43545a388" target="_blank" class="social-icon"><i
+                        class="fab fa-linkedin"></i></a>
+                <a href="https://github.com/au-stine" target="_blank" class="social-icon"><i
+                        class="fab fa-github"></i></a>
+                <a href="https://wa.me/254727600601" target="_blank" class="social-icon"><i
+                        class="fab fa-whatsapp"></i></a>
+            </div>
+            <p>&copy; 2026 Austine Nyagaka. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Animate progress bars on scroll
+        const observeProgress = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const bar = entry.target;
+                    const width = bar.style.width;
+                    bar.style.width = '0'; // Reset for animation
+                    setTimeout(() => {
+                        bar.style.width = width;
+                    }, 100);
+                    observeProgress.unobserve(bar);
+                }
+            });
+        });
+
+        document.querySelectorAll('.progress-bar-fill').forEach(bar => {
+            observeProgress.observe(bar);
+        });
+    </script>
+</body>
+
+</html>
